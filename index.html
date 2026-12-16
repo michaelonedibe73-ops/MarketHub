@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarketHub — Buy & Sell Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- FontAwesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-store"></i> <span>MarketHub</span>
+      </div>
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search phones, cars, fashion..." />
+        <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="location-btn"><i class="fa-solid fa-location-dot"></i> Owerri</button>
+        <button class="sell-btn" id="openSellModal"><i class="fa-solid fa-plus"></i> Sell</button>
+        <button class="login-btn" id="openLoginModal">Login</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CATEGORIES BAR -->
+  <section class="categories-section">
+    <div class="categories-scroll" id="categoryList">
+      <button class="cat-btn active" data-category="all"><i class="fa-solid fa-border-all"></i> All</button>
+      <button class="cat-btn" data-category="phones"><i class="fa-solid fa-mobile-screen"></i> Phones</button>
+      <button class="cat-btn" data-category="vehicles"><i class="fa-solid fa-car"></i> Vehicles</button>
+      <button class="cat-btn" data-category="fashion"><i class="fa-solid fa-shirt"></i> Fashion</button>
+      <button class="cat-btn" data-category="electronics"><i class="fa-solid fa-laptop"></i> Electronics</button>
+      <button class="cat-btn" data-category="home"><i class="fa-solid fa-couch"></i> Home & Appliances</button>
+      <button class="cat-btn" data-category="services"><i class="fa-solid fa-briefcase"></i> Services</button>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container">
+    <!-- Filter summary -->
+    <div class="listings-header">
+      <h2 id="sectionTitle">All Listings</h2>
+      <span id="listingCount">0 ads</span>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected by JS -->
+    </div>
+  </main>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-content product-modal-content">
+      <span class="close-btn" id="closeProductModal">&times;</span>
+      <div class="modal-body" id="productModalBody">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- SELL / POST AD MODAL (Mock UI) -->
+  <div class="modal-overlay" id="sellModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeSellModal">&times;</span>
+      <h3>Post an Ad</h3>
+      <p class="modal-subtext">Mock frontend form — will connect to backend API later.</p>
+      <form id="sellForm">
+        <div class="form-group">
+          <label>Item Title</label>
+          <input type="text" id="itemTitle" placeholder="e.g. iPhone 13 Pro 256GB" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Price (₦)</label>
+            <input type="number" id="itemPrice" placeholder="e.g. 450000" required />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="itemCategory" required>
+              <option value="phones">Phones</option>
+              <option value="vehicles">Vehicles</option>
+              <option value="fashion">Fashion</option>
+              <option value="electronics">Electronics</option>
+              <option value="home">Home & Appliances</option>
+              <option value="services">Services</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Location</label>
+          <input type="text" id="itemLocation" placeholder="e.g. Owerri, Imo" required />
+        </div>
+        <div class="form-group">
+          <label>Description</label>
+          <textarea id="itemDesc" rows="3" placeholder="Describe your item..." required></textarea>
+        </div>
+        <button type="submit" class="submit-btn">Post Ad (Demo)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- LOGIN MODAL (Mock UI) -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeLoginModal">&times;</span>
+      <h3>Login to MarketHub</h3>
+      <p class="modal-subtext">UI placeholder — ready for backend auth API.</p>
+      <form id="loginForm">
+        <div class="form-group">
+          <label>Email or Phone</label>
+          <input type="text" placeholder="you@example.com" required />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="submit-btn">Login (Demo)</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
