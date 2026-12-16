@@ -168,16 +168,18 @@ document.getElementById("closeSellModal").addEventListener("click", () => {
 document.getElementById("sellForm").addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const newProduct = {
-    id: Date.now(),
-    title: document.getElementById("itemTitle").value,
-    price: Number(document.getElementById("itemPrice").value),
-    category: document.getElementById("itemCategory").value,
-    location: document.getElementById("itemLocation").value,
-    description: document.getElementById("itemDesc").value,
-    image: "https://via.placeholder.com/600x400?text=MarketHub+Item",
-    seller: "You (Demo Seller)"
-  };
+  const imageInput = document.getElementById("itemImage").value.trim();
+
+const newProduct = {
+  id: Date.now(),
+  title: document.getElementById("itemTitle").value,
+  price: Number(document.getElementById("itemPrice").value),
+  category: document.getElementById("itemCategory").value,
+  location: document.getElementById("itemLocation").value,
+  description: document.getElementById("itemDesc").value,
+  image: imageInput || "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80",
+  seller: "You (Demo Seller)"
+};
 
   mockProducts.unshift(newProduct);
   renderProducts();
