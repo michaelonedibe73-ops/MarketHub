@@ -129,6 +129,39 @@
     </div>
   </div>
 
+  <!-- SELLER DASHBOARD MODAL -->
+<div class="modal-overlay" id="dashboardModal">
+  <div class="modal-content dashboard-modal-content">
+    <span class="close-btn" id="closeDashboardModal">&times;</span>
+    <div class="dash-header">
+      <div>
+        <h3>Seller Dashboard</h3>
+        <p class="modal-subtext">Manage your posted ads (Frontend Demo)</p>
+      </div>
+      <button class="sell-btn" id="dashNewAdBtn"><i class="fa-solid fa-plus"></i> New Ad</button>
+    </div>
+
+    <div class="dash-stats">
+      <div class="stat-box">
+        <span class="stat-num" id="statTotalAds">0</span>
+        <span class="stat-label">Total Ads</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="statActiveAds">0</span>
+        <span class="stat-label">Active</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="statSoldAds">0</span>
+        <span class="stat-label">Sold</span>
+      </div>
+    </div>
+
+    <div class="dash-list" id="sellerAdsList">
+      <!-- Seller ads injected by JS -->
+    </div>
+  </div>
+</div>
+
   <script src="script.js"></script>
 </body>
 </html>
