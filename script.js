@@ -1,4 +1,4 @@
-const mockProducts = [
+let mockProducts = [
   {
     id: 1,
     title: "iPhone 13 Pro 256GB (Clean)",
@@ -209,3 +209,128 @@ window.addEventListener("click", (e) => {
 
 /* INITIAL RENDER */
 renderProducts();
+
+/* ============================
+   SELLER DASHBOARD LOGIC
+============================ */
+let mySellerAds = [
+  {
+    id: 101,
+    title: "iPhone 13 Pro 256GB (Clean)",
+    price: 650000,
+    category: "phones",
+    location: "Owerri, Imo",
+    image: "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=600&q=80",
+    description: "Neatly used iPhone 13 Pro, battery health 89%.",
+    seller: "You",
+    status: "active"
+  },
+  {
+    id: 102,
+    title: "Men's Native Senator Wear",
+    price: 25000,
+    category: "fashion",
+    location: "Owerri, Imo",
+    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80",
+    description: "Premium tailored senator wear.",
+    seller: "You",
+    status: "active"
+  }
+];
+
+const dashboardModal = document.getElementById("dashboardModal");
+const sellerAdsList = document.getElementById("sellerAdsList");
+const statTotalAds = document.getElementById("statTotalAds");
+const statActiveAds = document.getElementById("statActiveAds");
+const statSoldAds = document.getElementById("statSoldAds");
+
+function renderDashboard() {
+  const total = mySellerAds.length;
+  const active = mySellerAds.filter(a => a.status === "active").length;
+  const sold = mySellerAds.filter(a => a.status === "sold").length;
+
+  statTotalAds.textContent = total;
+  statActiveAds.textContent = active;
+  statSoldAds.textContent = sold;
+
+  sellerAdsList.innerHTML = "";
+
+  if (mySellerAds.length === 0) {
+    sellerAdsList.innerHTML = `<p style="color:#666; font-size:0.9rem; text-align:center; padding:16px;">You have no ads yet. Tap "+ New Ad" to post one.</p>`;
+    return;
+  }
+
+  mySellerAds.forEach(ad => {
+    const item = document.createElement("div");
+    item.className = "dash-item";
+    item.innerHTML = `
+      <div class="dash-item-left">
+        <img src="${ad.image}" class="dash-item-img" alt="${ad.title}" />
+        <div class="dash-item-info">
+          <div class="dash-item-title">${ad.title}</div>
+          <div class="dash-item-price">${formatNaira(ad.price)}</div>
+          <span class="dash-badge ${ad.status === "active" ? "badge-active" : "badge-sold"}">
+            ${ad.status.toUpperCase()}
+          </span>
+        </div>
+      </div>
+      <div class="dash-item-actions">
+        <button class="dash-action-btn toggle-status-btn" onclick="toggleAdStatus(${ad.id})">
+          ${ad.status === "active" ? "Mark Sold" : "Mark Active"}
+        </button>
+        <button class="dash-action-btn delete-ad-btn" onclick="deleteSellerAd(${ad.id})">
+          Delete
+        </button>
+      </div>
+    `;
+    sellerAdsList.appendChild(item);
+  });
+}
+
+function toggleAdStatus(id) {
+  const ad = mySellerAds.find(a => a.id === id);
+  if (ad) {
+    ad.status = ad.status === "active" ? "sold" : "active";
+    renderDashboard();
+  }
+}
+
+function deleteSellerAd(id) {
+  mySellerAds = mySellerAds.filter(a => a.id !== id);
+  renderDashboard();
+}
+
+/* OPEN / CLOSE DASHBOARD */
+document.getElementById("openDashboardModal").addEventListener("click", () => {
+  renderDashboard();
+  dashboardModal.classList.add("active");
+});
+
+document.getElementById("closeDashboardModal").addEventListener("click", () => {
+  dashboardModal.classList.remove("active");
+});
+
+document.getElementById("dashNewAdBtn").addEventListener("click", () => {
+  dashboardModal.classList.remove("active");
+  document.getElementById("sellModal").classList.add("active");
+});
+
+/* UPDATE SELL FORM TO ADD TO DASHBOARD TOO */
+const originalSellSubmit = document.getElementById("sellForm");
+originalSellSubmit.addEventListener("submit", () => {
+  // Wait for the existing handler to finish, then grab the newest item
+  setTimeout(() => {
+    if (mockProducts.length > 0) {
+      const latest = mockProducts[0];
+      if (latest.seller === "You (Demo Seller)") {
+        mySellerAds.unshift({ ...latest, seller: "You", status: "active" });
+        renderDashboard();
+      }
+    }
+  }, 50);
+});
+
+/* Close dashboard when clicking outside */
+window.addEventListener("click", (e) => {
+  if (e.target === dashboardModal) dashboardModal.classList.remove("active");
+});
