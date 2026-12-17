@@ -5,70 +5,154 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MarketHub — Buy & Sell Marketplace</title>
   <link rel="stylesheet" href="style.css" />
-  <!-- FontAwesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
 
-  <!-- TOP NAVBAR -->
+  <!-- TOP GREEN NAVBAR -->
   <header class="navbar">
     <div class="nav-container">
       <div class="logo">
         <i class="fa-solid fa-store"></i> <span>MarketHub</span>
       </div>
 
-      <div class="search-box">
+      <div class="search-box desktop-search">
         <input type="text" id="searchInput" placeholder="Search phones, cars, fashion..." />
         <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
       </div>
 
       <div class="nav-actions">
-  <button class="location-btn"><i class="fa-solid fa-location-dot"></i> Owerri</button>
-  <button class="dashboard-btn" id="openDashboardModal"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
-  <button class="sell-btn" id="openSellModal"><i class="fa-solid fa-plus"></i> Sell</button>
-  <button class="login-btn" id="openLoginModal">Login</button>
+        <button class="location-btn"><i class="fa-solid fa-location-dot"></i> Owerri</button>
+        <button class="dashboard-btn" id="openDashboardModal"><i class="fa-solid fa-chart-line"></i> Dashboard</button>
+        <button class="sell-btn" id="openSellModal"><i class="fa-solid fa-plus"></i> Sell</button>
+        <button class="login-btn" id="openLoginModal">Login</button>
       </div>
     </div>
   </header>
 
-  <!-- CATEGORIES BAR -->
-  <section class="categories-section">
-    <div class="categories-scroll" id="categoryList">
-      <button class="cat-btn active" data-category="all"><i class="fa-solid fa-border-all"></i> All</button>
-      <button class="cat-btn" data-category="phones"><i class="fa-solid fa-mobile-screen"></i> Phones</button>
-      <button class="cat-btn" data-category="vehicles"><i class="fa-solid fa-car"></i> Vehicles</button>
-      <button class="cat-btn" data-category="fashion"><i class="fa-solid fa-shirt"></i> Fashion</button>
-      <button class="cat-btn" data-category="electronics"><i class="fa-solid fa-laptop"></i> Electronics</button>
-      <button class="cat-btn" data-category="home"><i class="fa-solid fa-couch"></i> Home & Appliances</button>
-      <button class="cat-btn" data-category="services"><i class="fa-solid fa-briefcase"></i> Services</button>
+  <!-- HERO BANNER -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1>What are you looking for?</h1>
+      <div class="hero-search">
+        <button class="hero-location"><i class="fa-solid fa-location-dot"></i> All Nigeria <i class="fa-solid fa-caret-down"></i></button>
+        <input type="text" id="heroSearchInput" placeholder="I am looking for..." />
+        <button class="hero-search-btn" id="heroSearchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+      </div>
     </div>
   </section>
 
-  <!-- MAIN CONTENT -->
+  <!-- MAIN 3-COLUMN AREA -->
   <main class="main-container">
-    <!-- Filter summary -->
-    <div class="listings-header">
-      <h2 id="sectionTitle">All Listings</h2>
-      <span id="listingCount">0 ads</span>
-    </div>
+    <div class="layout-grid">
 
-    <!-- Product Grid -->
-    <div class="product-grid" id="productGrid">
-      <!-- Products injected by JS -->
+      <!-- LEFT CATEGORY SIDEBAR -->
+      <aside class="sidebar">
+        <ul class="sidebar-list" id="categoryList">
+          <li class="sidebar-item active" data-category="all">
+            <span><i class="fa-solid fa-border-all"></i> All Categories</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </li>
+          <li class="sidebar-item" data-category="vehicles">
+            <span><i class="fa-solid fa-car"></i> Vehicles</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </li>
+          <li class="sidebar-item" data-category="phones">
+            <span><i class="fa-solid fa-mobile-screen"></i> Phones & Tablets</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </li>
+          <li class="sidebar-item" data-category="electronics">
+            <span><i class="fa-solid fa-laptop"></i> Electronics</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </li>
+          <li class="sidebar-item" data-category="fashion">
+            <span><i class="fa-solid fa-shirt"></i> Fashion</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </li>
+          <li class="sidebar-item" data-category="home">
+            <span><i class="fa-solid fa-couch"></i> Home & Appliances</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </li>
+          <li class="sidebar-item" data-category="services">
+            <span><i class="fa-solid fa-briefcase"></i> Services</span>
+            <i class="fa-solid fa-chevron-right"></i>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- RIGHT CONTENT -->
+      <section class="content-area">
+        <!-- Quick pills like Jiji -->
+        <div class="quick-pills">
+          <span class="pill pill-purple"><i class="fa-solid fa-magnifying-glass"></i> Niche Intelligence</span>
+          <span class="pill pill-yellow"><i class="fa-solid fa-briefcase"></i> Apply for job</span>
+          <span class="pill pill-green"><i class="fa-solid fa-tag"></i> How to sell</span>
+          <span class="pill pill-blue"><i class="fa-solid fa-cart-shopping"></i> How to buy</span>
+        </div>
+
+        <!-- Mobile categories (hidden on desktop) -->
+        <div class="mobile-cats" id="mobileCategoryList">
+          <button class="cat-btn active" data-category="all">All</button>
+          <button class="cat-btn" data-category="phones">Phones</button>
+          <button class="cat-btn" data-category="vehicles">Vehicles</button>
+          <button class="cat-btn" data-category="fashion">Fashion</button>
+          <button class="cat-btn" data-category="electronics">Electronics</button>
+          <button class="cat-btn" data-category="home">Home</button>
+          <button class="cat-btn" data-category="services">Services</button>
+        </div>
+
+        <div class="listings-header">
+          <h2 id="sectionTitle">All Listings</h2>
+          <span id="listingCount">0 ads</span>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+
     </div>
   </main>
+
+  <!-- GREEN FOOTER -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div>
+        <h4>About us</h4>
+        <a href="#">About MarketHub</a>
+        <a href="#">We are hiring!</a>
+        <a href="#">Terms & Conditions</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#">support@markethub.ng</a>
+        <a href="#">Safety tips</a>
+        <a href="#">Contact Us</a>
+        <a href="#">FAQ</a>
+      </div>
+      <div>
+        <h4>Our apps</h4>
+        <span class="store-badge">App Store</span>
+        <span class="store-badge">Google Play</span>
+      </div>
+      <div>
+        <h4>Our resources</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </footer>
 
   <!-- PRODUCT DETAIL MODAL -->
   <div class="modal-overlay" id="productModal">
     <div class="modal-content product-modal-content">
       <span class="close-btn" id="closeProductModal">&times;</span>
-      <div class="modal-body" id="productModalBody">
-        <!-- Injected by JS -->
-      </div>
+      <div class="modal-body" id="productModalBody"></div>
     </div>
   </div>
 
-  <!-- SELL / POST AD MODAL (Mock UI) -->
+  <!-- SELL MODAL -->
   <div class="modal-overlay" id="sellModal">
     <div class="modal-content">
       <span class="close-btn" id="closeSellModal">&times;</span>
@@ -79,12 +163,10 @@
           <label>Item Title</label>
           <input type="text" id="itemTitle" placeholder="e.g. iPhone 13 Pro 256GB" required />
         </div>
-
         <div class="form-group">
-  <label>Image URL (optional)</label>
-  <input type="url" id="itemImage" placeholder="Paste image link or leave blank" />
+          <label>Image URL (optional)</label>
+          <input type="url" id="itemImage" placeholder="Paste image link or leave blank" />
         </div>
-
         <div class="form-row">
           <div class="form-group">
             <label>Price (₦)</label>
@@ -115,7 +197,7 @@
     </div>
   </div>
 
-  <!-- LOGIN MODAL (Mock UI) -->
+  <!-- LOGIN MODAL -->
   <div class="modal-overlay" id="loginModal">
     <div class="modal-content">
       <span class="close-btn" id="closeLoginModal">&times;</span>
@@ -136,37 +218,35 @@
   </div>
 
   <!-- SELLER DASHBOARD MODAL -->
-<div class="modal-overlay" id="dashboardModal">
-  <div class="modal-content dashboard-modal-content">
-    <span class="close-btn" id="closeDashboardModal">&times;</span>
-    <div class="dash-header">
-      <div>
-        <h3>Seller Dashboard</h3>
-        <p class="modal-subtext">Manage your posted ads (Frontend Demo)</p>
+  <div class="modal-overlay" id="dashboardModal">
+    <div class="modal-content dashboard-modal-content">
+      <span class="close-btn" id="closeDashboardModal">&times;</span>
+      <div class="dash-header">
+        <div>
+          <h3>Seller Dashboard</h3>
+          <p class="modal-subtext">Manage your posted ads (Frontend Demo)</p>
+        </div>
+        <button class="sell-btn" id="dashNewAdBtn"><i class="fa-solid fa-plus"></i> New Ad</button>
       </div>
-      <button class="sell-btn" id="dashNewAdBtn"><i class="fa-solid fa-plus"></i> New Ad</button>
-    </div>
 
-    <div class="dash-stats">
-      <div class="stat-box">
-        <span class="stat-num" id="statTotalAds">0</span>
-        <span class="stat-label">Total Ads</span>
+      <div class="dash-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="statTotalAds">0</span>
+          <span class="stat-label">Total Ads</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statActiveAds">0</span>
+          <span class="stat-label">Active</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num" id="statSoldAds">0</span>
+          <span class="stat-label">Sold</span>
+        </div>
       </div>
-      <div class="stat-box">
-        <span class="stat-num" id="statActiveAds">0</span>
-        <span class="stat-label">Active</span>
-      </div>
-      <div class="stat-box">
-        <span class="stat-num" id="statSoldAds">0</span>
-        <span class="stat-label">Sold</span>
-      </div>
-    </div>
 
-    <div class="dash-list" id="sellerAdsList">
-      <!-- Seller ads injected by JS -->
+      <div class="dash-list" id="sellerAdsList"></div>
     </div>
   </div>
-</div>
 
   <script src="script.js"></script>
 </body>
