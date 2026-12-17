@@ -87,11 +87,17 @@ function formatNaira(amount) {
 }
 
 function renderProducts() {
+  const q = searchQuery.toLowerCase().trim();
+
   let filtered = mockProducts.filter(p => {
     const matchesCategory = currentCategory === "all" || p.category === currentCategory;
     const matchesSearch =
-      p.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      p.location.toLowerCase().includes(searchQuery.toLowerCase());
+      p.title.toLowerCase().includes(q) ||
+      p.location.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      (p.description && p.description.toLowerCase().includes(q)) ||
+      (p.category === "vehicles" && (q === "car" || q === "cars" || q === "vehicle" || q === "vehicles"));
+
     return matchesCategory && matchesSearch;
   });
 
