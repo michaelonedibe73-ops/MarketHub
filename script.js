@@ -86,17 +86,26 @@ function formatNaira(amount) {
   return "₦" + amount.toLocaleString("en-NG");
 }
 
-function renderProducts() {
+function renderProducts() {keywords: ["car", "cars", "vehicle", "toyota"]
   const q = searchQuery.toLowerCase().trim();
+  const qSingular = q.endsWith("s") ? q.slice(0, -1) : q;
 
   let filtered = mockProducts.filter(p => {
     const matchesCategory = currentCategory === "all" || p.category === currentCategory;
+
+    const searchableText = (
+      p.title + " " +
+      p.location + " " +
+      p.category + " " +
+      (p.condition || "") + " " +
+      (p.description || "") + " " +
+      (p.seller || "")
+    ).toLowerCase();
+
     const matchesSearch =
-      p.title.toLowerCase().includes(q) ||
-      p.location.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      (p.description && p.description.toLowerCase().includes(q)) ||
-      (p.category === "vehicles" && (q === "car" || q === "cars" || q === "vehicle" || q === "vehicles"));
+      q === "" ||
+      searchableText.includes(q) ||
+      searchableText.includes(qSingular);
 
     return matchesCategory && matchesSearch;
   });
