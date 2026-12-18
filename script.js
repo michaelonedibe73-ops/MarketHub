@@ -9,7 +9,8 @@ let mockProducts = [
     description: "Neatly used iPhone 13 Pro, battery health 89%, no scratches, comes with charger.",
     seller: "Chidi Tech",
     condition: "Used",
-    verified: true
+    verified: true,
+    keywords: ["phone", "phones", "iphone", "mobile", "smartphone", "apple", "device"]
   },
   {
     id: 2,
@@ -21,7 +22,8 @@ let mockProducts = [
     description: "Registered, accident-free, AC chilling, neatly maintained.",
     seller: "AutoDeals NG",
     condition: "Used",
-    verified: true
+    verified: true,
+    keywords: ["car", "cars", "vehicle", "vehicles", "toyota", "corolla", "motor", "auto", "ride"]
   },
   {
     id: 3,
@@ -33,7 +35,8 @@ let mockProducts = [
     description: "Premium tailored senator wear, available in all sizes.",
     seller: "Classic Threads",
     condition: "Brand New",
-    verified: false
+    verified: false,
+    keywords: ["outfit", "outfits", "wear", "senator", "native", "cloth", "clothes", "fashion", "men"]
   },
   {
     id: 4,
@@ -45,7 +48,8 @@ let mockProducts = [
     description: "Great for coding and design, 512GB SSD, clean laptop.",
     seller: "Gadget Hub",
     condition: "Used",
-    verified: true
+    verified: true,
+    keywords: ["laptop", "laptops", "computer", "pc", "hp", "pavilion", "notebook"]
   },
   {
     id: 5,
@@ -57,7 +61,8 @@ let mockProducts = [
     description: "Strong wooden frame with soft cushion, delivery available.",
     seller: "Home Comfort",
     condition: "Brand New",
-    verified: false
+    verified: false,
+    keywords: ["sofa", "sofas", "bed", "bed frame", "furniture", "couch", "home", "chair"]
   },
   {
     id: 6,
@@ -69,10 +74,10 @@ let mockProducts = [
     description: "Modern responsive websites for businesses and startups.",
     seller: "MichaelDev",
     condition: "Service",
-    verified: true
+    verified: true,
+    keywords: ["website", "web", "design", "site", "landing page", "developer", "coding"]
   }
 ];
-
 let currentCategory = "all";
 let searchQuery = "";
 
@@ -86,29 +91,37 @@ function formatNaira(amount) {
   return "₦" + amount.toLocaleString("en-NG");
 }
 
-function renderProducts() {keywords: ["car", "cars", "vehicle", "toyota"]
-  const q = searchQuery.toLowerCase().trim();
-  const qSingular = q.endsWith("s") ? q.slice(0, -1) : q;
+function matchesSearchTerm(product, query) {
+  if (!query) return true;
+  const q = query.toLowerCase().trim();
+  const words = q.split(/\s+/); // split "sofa and bed frame"
+
+  const haystack = [
+    product.title,
+    product.location,
+    product.category,
+    product.condition || "",
+    product.description || "",
+    product.seller || "",
+    ...(product.keywords || [])
+  ].join(" ").toLowerCase();
+
+  // every typed word must appear somewhere (e.g. sofa + bed + frame)
+  return words.every(w => haystack.includes(w));
+}
+
+function renderProducts() {
+  const q = searchQuery.trim();
 
   let filtered = mockProducts.filter(p => {
     const matchesCategory = currentCategory === "all" || p.category === currentCategory;
-
-    const searchableText = (
-      p.title + " " +
-      p.location + " " +
-      p.category + " " +
-      (p.condition || "") + " " +
-      (p.description || "") + " " +
-      (p.seller || "")
-    ).toLowerCase();
-
-    const matchesSearch =
-      q === "" ||
-      searchableText.includes(q) ||
-      searchableText.includes(qSingular);
-
-    return matchesCategory && matchesSearch;
+    return matchesCategory && matchesSearchTerm(p, q);
   });
+
+  // fallback: if search finds nothing, show all ads instead of blank
+  if (filtered.length === 0 && q !== "") {
+    filtered = mockProducts;
+  }
 
   listingCount.textContent = `${filtered.length} ad${filtered.length === 1 ? "" : "s"}`;
   productGrid.innerHTML = "";
