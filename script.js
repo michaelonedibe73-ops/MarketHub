@@ -194,6 +194,54 @@ if (heroSearchInput) {
     renderProducts();
   });
 }
+const suggestionsDropdown = document.getElementById("suggestionsDropdown");
+
+function renderSuggestions(query) {
+  if (!suggestionsDropdown) return;
+  const q = query.toLowerCase().trim();
+
+  if (!q) {
+    suggestionsDropdown.classList.remove("active");
+    suggestionsDropdown.innerHTML = "";
+    return;
+  }
+
+  const suggestions = mockProducts
+    .filter(p => matchesSearchTerm(p, q))
+    .slice(0, 6);
+
+  if (suggestions.length === 0) {
+    suggestionsDropdown.classList.remove("active");
+    return;
+  }
+
+  suggestionsDropdown.innerHTML = suggestions.map(p => `
+    <div class="suggestion-item" onclick="selectSuggestion('${p.title.replace(/'/g, "\\'")}')">
+      <span>${p.title} <small style="color:#00875a;">in ${p.category}</small></span>
+      <i class="fa-solid fa-magnifying-glass"></i>
+    </div>
+  `).join("");
+
+  suggestionsDropdown.classList.add("active");
+}
+
+function selectSuggestion(title) {
+  searchQuery = title;
+  if (heroSearchInput) heroSearchInput.value = title;
+  if (searchInput) searchInput.value = title;
+  suggestionsDropdown.classList.remove("active");
+  renderProducts();
+}
+
+if (heroSearchInput) {
+  heroSearchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    if (searchInput) searchInput.value = e.target.value;
+    renderSuggestions(e.target.value);
+    renderProducts();
+  });
+}
+
 
 document.getElementById("heroSearchBtn").addEventListener("click", () => {
   searchQuery = heroSearchInput.value;
