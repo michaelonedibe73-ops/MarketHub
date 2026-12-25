@@ -93,10 +93,6 @@ function formatNaira(amount) {
   return "₦" + Number(amount).toLocaleString("en-NG");
 }
 
-function formatNaira(amount) {
-  return "₦" + Number(amount).toLocaleString("en-NG");
-}
-
 function matchesSearchTerm(product, query) {
   if (!query) return true;
   const q = query.toLowerCase().trim();
@@ -249,7 +245,6 @@ document.getElementById("heroSearchBtn").addEventListener("click", () => {
   renderProducts();
 });
 
-/* PRODUCT MODAL */
 const productModal = document.getElementById("productModal");
 const productModalBody = document.getElementById("productModalBody");
 
@@ -276,7 +271,6 @@ document.getElementById("closeProductModal").addEventListener("click", () => {
   productModal.classList.remove("active");
 });
 
-/* SELL MODAL */
 const sellModal = document.getElementById("sellModal");
 document.getElementById("openSellModal").addEventListener("click", () => {
   sellModal.classList.add("active");
@@ -284,6 +278,31 @@ document.getElementById("openSellModal").addEventListener("click", () => {
 document.getElementById("closeSellModal").addEventListener("click", () => {
   sellModal.classList.remove("active");
 });
+
+let mySellerAds = [
+  {
+    id: 101,
+    title: "iPhone 13 Pro 256GB (Clean)",
+    price: 650000,
+    category: "phones",
+    location: "Owerri, Imo",
+    image: "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=600&q=80",
+    description: "Neatly used iPhone 13 Pro.",
+    seller: "You",
+    status: "active"
+  },
+  {
+    id: 102,
+    title: "Men's Native Senator Wear",
+    price: 25000,
+    category: "fashion",
+    location: "Owerri, Imo",
+    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80",
+    description: "Premium tailored senator wear.",
+    seller: "You",
+    status: "active"
+  }
+];
 
 document.getElementById("sellForm").addEventListener("submit", (e) => {
   e.preventDefault();
@@ -312,7 +331,6 @@ document.getElementById("sellForm").addEventListener("submit", (e) => {
   alert("Ad posted successfully (Frontend demo)!");
 });
 
-/* LOGIN MODAL */
 const loginModal = document.getElementById("loginModal");
 document.getElementById("openLoginModal").addEventListener("click", () => {
   loginModal.classList.add("active");
@@ -325,32 +343,6 @@ document.getElementById("loginForm").addEventListener("submit", (e) => {
   alert("Login demo — ready to connect to backend auth API.");
   loginModal.classList.remove("active");
 });
-
-/* SELLER DASHBOARD */
-let mySellerAds = [
-  {
-    id: 101,
-    title: "iPhone 13 Pro 256GB (Clean)",
-    price: 650000,
-    category: "phones",
-    location: "Owerri, Imo",
-    image: "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?auto=format&fit=crop&w=600&q=80",
-    description: "Neatly used iPhone 13 Pro.",
-    seller: "You",
-    status: "active"
-  },
-  {
-    id: 102,
-    title: "Men's Native Senator Wear",
-    price: 25000,
-    category: "fashion",
-    location: "Owerri, Imo",
-    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=600&q=80",
-    description: "Premium tailored senator wear.",
-    seller: "You",
-    status: "active"
-  }
-];
 
 const dashboardModal = document.getElementById("dashboardModal");
 const sellerAdsList = document.getElementById("sellerAdsList");
